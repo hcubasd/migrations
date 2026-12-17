@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:19
+    volumes:
+      - db:/var/lib/postgresql/19/docker
+    restart: always
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: example
+
+  flyway:
+    build: .
+    command:
+      - -url=jdbc:postgresql://db/postgres
+      - -user=postgres
+      - -password=example
+      - -connectRetries=60
+      - -locations=filesystem:/flyway/sql
+      - migrate
+    depends_on:
+      - db
+
+volumes:
+  db:
