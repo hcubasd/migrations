@@ -1,0 +1,9 @@
+[environments.development]
+url = "jdbc:postgresql://db/postgres"
+user = "postgres"
+password = "${env.POSTGRES_PASSWORD}"
+connectRetries = 60
+
+[flyway]
+environment = "development"
+locations = ["filesystem:/flyway/sql"]
