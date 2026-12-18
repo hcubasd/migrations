@@ -7,4 +7,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: docker compose --env-file .env.example up  --exit-code-from flyway
+      - run: docker compose --env-file .env.example up --exit-code-from flyway
